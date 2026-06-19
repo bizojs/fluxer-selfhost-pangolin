@@ -12,9 +12,9 @@ Setting up a Fluxer selfhost using an existing "Site" (Newt instance) within Pan
 
 ### Create the Newt container
 
-Somewhere else on your machine (outside of the Fluxer directory or wherever you `curl`ed the installations files to) create a new folder and `docker-compose.yml` file
+Somewhere else on your machine (outside of the Fluxer directory or wherever you `curl`ed the installations files to) create a new directory (for this guide, we'll call it "newt") and then create a `docker-compose.yml` file in that directory
 
-Add the following to the `docker-compose.yml` file and replace the `CHANGE_ME` values with your Newt instance details:
+Paste the following snippet into the docker compose file and replace the `CHANGE_ME` values with your Newt instance details:
 
 ```yml
 services:
@@ -43,7 +43,7 @@ You will need to create the docker network to link your existing Newt and Fluxer
 docker network create fluxer
 ```
 
-> [!IMPORTANT]
+> [!WARNING]
 > If you have already ran `docker compose up -d` in this project, you will need to delete the `fluxer_fluxer` network that the Fluxer container created.
 >
 > Check if the network exists with `docker network ls`. If it exists, remove it with `docker network rm fluxer_fluxer` (make sure the stack is down before you do this - `docker compose down`)
@@ -64,7 +64,7 @@ It shouldn't matter which order you start the stack since Newt will keep retryin
 
 `docker compose up -d` in the directory where the Fluxer files are
 
-then run the same command in the Newt directory you created earlier.
+then run `docker compose up -d` in the newt directory we created earlier.
 
 ---
 

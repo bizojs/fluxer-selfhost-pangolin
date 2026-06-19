@@ -26,7 +26,7 @@ Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pan
 3. Save the file
 
 > [!IMPORTANT]
-> This guide also takes the caddy site address portion from the cloudflared documentation that Fluxer provides. So if you haven't already, set your `FLUXER_CADDY_SITE_ADDRESS` env variable to `:80` - the `:` there is important, don't leave it out!
+> This guide also uses the caddy site address variable from the cloudflared documentation that Fluxer provides. So if you haven't already, set your `FLUXER_CADDY_SITE_ADDRESS` env variable to `:80` - the `:` there is important, don't leave it out!
 
 ---
 
@@ -40,8 +40,9 @@ Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pan
     ```
 > [!NOTE]
 > Put these below the last existing env variable - at the time of making this guide, it's `FLUXER_MEDIA_PROXY_UPLOAD_RELAY_ENDPOINT`. Also make sure this is ABOVE where the `x-fluxer-service: &fluxer-service` defintion is
-3. Add the newt image to `services` at the very top:
+3. Add the newt image to the top of the `services` block:
    ```yml
+   services:
       newt:
         image: fosrl/newt
         container_name: newt
@@ -53,6 +54,7 @@ Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pan
           - NEWT_SECRET=${PANGOLIN_NEWT_SECRET}
         depends_on:
           - caddy
+      # ... rest of services untouched
    ```
 4. Save the file
 
