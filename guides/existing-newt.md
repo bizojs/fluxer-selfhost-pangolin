@@ -37,16 +37,18 @@ networks:
 
 ### Create the docker network
 
-You will need to create the docker network to link your existing Newt and Fluxer together
+You will need to create the docker network to link your existing Newt and Fluxer together:
 
-`docker network create fluxer`
+```bash
+docker network create fluxer
+```
 
 > [!important]
 > If you have already ran `docker compose up -d` in this project, you will need to delete the `fluxer_fluxer` network that the Fluxer container created.
 >
 > Check if the network exists with `docker network ls`. If it exists, remove it with `docker network rm fluxer_fluxer` (make sure the stack is down before you do this - `docker compose down`)
 
-Now in the Fluxer `docker-compose.yml`, scroll to the bottom until you find the `networks` definition and change `driver: bridge` to `external: true`:
+Now in Fluxer's `docker-compose.yml`, scroll to the bottom until you find the `networks` definition and change `driver: bridge` to `external: true`:
 ```diff
 networks:
   fluxer:
