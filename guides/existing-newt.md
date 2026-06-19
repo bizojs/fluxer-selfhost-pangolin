@@ -2,10 +2,10 @@
 
 Setting up a Fluxer selfhost using an existing "Site" (Newt instance) within Pangolin
 
-> [!note]
+> [!NOTE]
 > This guide assumes you have followed the [Fluxer Documentation](https://docs.fluxer.app/operator/get-started/#step-2-download-the-stack) to download all the files you need. If you haven't, do that now.
 
-> [!important]
+> [!IMPORTANT]
 > You may need to set up your Newt instance again using docker (instead of a systemd service) in order to link the docker network for Fluxer and Newt.
 
 ---
@@ -43,7 +43,7 @@ You will need to create the docker network to link your existing Newt and Fluxer
 docker network create fluxer
 ```
 
-> [!important]
+> [!IMPORTANT]
 > If you have already ran `docker compose up -d` in this project, you will need to delete the `fluxer_fluxer` network that the Fluxer container created.
 >
 > Check if the network exists with `docker network ls`. If it exists, remove it with `docker network rm fluxer_fluxer` (make sure the stack is down before you do this - `docker compose down`)

@@ -2,7 +2,7 @@
 
 Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pangolin
 
-> [!note]
+> [!NOTE]
 > This guide assumes you have followed the [Fluxer Documentation](https://docs.fluxer.app/operator/get-started/#step-2-download-the-stack) to download all the files you need. If you haven't, do that now.
 
 ---
@@ -25,7 +25,7 @@ Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pan
     ```
 3. Save the file
 
-> [!important]
+> [!IMPORTANT]
 > This guide also takes the caddy site address portion from the cloudflared documentation that Fluxer provides. So if you haven't already, set your `FLUXER_CADDY_SITE_ADDRESS` env variable to `:80` - the `:` there is important, don't leave it out!
 
 ---
@@ -38,7 +38,7 @@ Setting up a Fluxer selfhost using a dedicated "Site" (Newt instance) within Pan
       PANGOLIN_NEWT_ID: ${PANGOLIN_NEWT_ID:?set PANGOLIN_NEWT_ID in .env}
       PANGOLIN_NEWT_SECRET: ${PANGOLIN_NEWT_SECRET:?set PANGOLIN_NEWT_SECRET in .env}
     ```
-    > [!note]
+    > [!NOTE]
     > Put these below the last existing env variable - at the time of making this guide, it's `FLUXER_MEDIA_PROXY_UPLOAD_RELAY_ENDPOINT`. Also make sure this is ABOVE where the `x-fluxer-service: &fluxer-service` defintion is
 3. Add the newt image to `services` at the very top:
    ```yml
